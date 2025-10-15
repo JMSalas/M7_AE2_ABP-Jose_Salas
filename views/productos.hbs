@@ -1,0 +1,97 @@
+ <main class="container-xxl">
+    <section class="w-100 border rounded-5 text-center p-5 shadow-lg bg-light my-4">
+        <h2><i class="bi bi-plus-lg"></i> Agregar Producto</h2>
+        <hr>
+        <form id="formAgregarProducto" method="post" class="w-100 mx-auto">
+            <div class="input-group mb-3">
+                <input id="nombreInput" type="text" class="form-control" placeholder="Nombre Producto" required>
+                <input id="precioInput" type="number" class="form-control" placeholder="Precio" min="1" step="any" required>
+                <input id="categoriaInput" type="text" class="form-control" placeholder="Categoria" required>
+                <input id="stockInput" type="number" class="form-control" placeholder="Stock" min="0" required>
+                <button class="btn btn-outline-success" type="submit"><i class="bi bi-plus-lg"></i></button>
+            </div>
+        </form>    
+    </section>
+    <section class="w-100 border rounded-5 text-center p-5 shadow-lg bg-light my-4">
+        <h2><i class="bi bi-card-list"></i> Listado de Productos</h2>
+        <hr>
+        <table class="table table-striped {{#unless productos.length }}d-none{{/unless}}" >
+            <thead>
+                <tr>
+                    {{#each headers}}
+                    <th>{{ mayusculaPrimeraLetra this }}</th>
+                    {{/each}}
+                    <th class="text-center" scope="col">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#each productos}}
+                    <tr>
+                        <th>{{ this.id }}</th>
+                        <td data-nombre>{{ this.nombre }}</td>
+                        <td data-precio>{{ this.precio }}</td>
+                        <td data-categoria>{{ this.categoria }}</td>
+                        <td data-stock>{{ this.stock }}</td>
+                        <td class="smallColumn">
+                            <div class="d-flex justify-content-evenly">
+                                <button class="btn btn-outline-dark" data-id="{{ this.id }}" data-bs-toggle="modal" data-bs-target="#actualizarProducto"><i class="bi bi-pencil-square"></i> Editar</button>
+                                <button class="btn btn-outline-danger" data-id="{{ this.id }}" data-button="delete"><i class="bi bi-trash3-fill"></i> Eliminar</button>     
+                            </div>
+                        </td>
+                    </tr>
+                {{/each}}
+            </tbody>
+        </table>
+        <div id='emptyAlert' class="alert alert-warning fs-3 text-center {{#if productos.length }}d-none{{/if}}" role="alert" >
+            <i class="bi bi-exclamation-triangle"></i> No hay prodcutos registrados.
+        </div>
+    </section>
+ </main>
+
+ <!-- Modal -->
+<div class="modal fade" id="actualizarProducto" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="staticBackdropLabel">Actualizar Producto ID: <span id="spanId"></span></h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="formActualizarProducto">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="nuevoNombreInput" class="form-label">Nombre:</label>
+                        <input type="text" class="form-control" id="nuevoNombreInput" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="nuevoPrecioInput" class="form-label">Precio:</label>
+                        <input type="number" class="form-control" id="nuevoPrecioInput" min="1" step="any" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="nuevaCategoriaInput" class="form-label">Categoría:</label>
+                        <input type="text" class="form-control" id="nuevaCategoriaInput" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="nuevoStockInput" class="form-label">Stock:</label>
+                        <input type="number" class="form-control" id="nuevoStockInput" min="0" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="updateButton" type="submit" class="btn btn-danger">Guardar Cambios</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Toast -->
+<div class="toast-container position-fixed top-0 end-0 p-3">
+    <div id="toastError" class="toast text-bg-danger" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="toast-header">
+            <strong class="me-auto">Error del Servidor</strong>
+            <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+        <div class="toast-body" id="toastErrorMessage">
+            {{!-- Mensaje de Error     --}}
+        </div>
+    </div>
+</div>
